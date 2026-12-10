@@ -25,7 +25,7 @@ window.SITE = {
     email: "ali001hamza@gmail.com",
     instagram: "https://www.instagram.com/itshamzaonly/",
     whatsapp: "https://wa.me/919319157782",      // from your resume phone number
-    resume: "resume/resume.html",
+    resume: "resume/resume.html?v=1210",
   },
 
   menu: [
