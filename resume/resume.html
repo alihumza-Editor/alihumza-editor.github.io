@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Hamza — Resume</title>
+<style>
+@font-face { font-family: Outfit; src: url(Outfit.ttf); font-weight: 100 900; }
+@page { size: 794px 1123px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 794px; height: 1123px; background: #0d0d0e; }
+body { font-family: Outfit, "Segoe UI", sans-serif; display: flex; color: #e9e9ea; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+:root { --acc: #8b6cf6; --card: #121a2b; --tile: #262628; --dim: #8d8d92; }
+
+/* ---------- sidebar ---------- */
+.side { width: 232px; flex: none; background: #fff; color: #111; padding: 10px 26px 26px 31px; }
+.photo { width: 175px; height: 137px; border-radius: 2px; overflow: hidden; margin-bottom: 16px; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: contrast(1.04) saturate(1.02); }
+.name { font-size: 21px; font-weight: 700; letter-spacing: -0.2px; line-height: 1.15; }
+.role { font-size: 20px; font-weight: 500; color: var(--acc); line-height: 1.2; margin-top: 3px; }
+.quote { position: relative; margin: 14px 0 0; padding-left: 16px; font-size: 12.5px; line-height: 1.35; }
+.quote::before { content: "\201C"; position: absolute; left: 0; top: -3px; font-size: 20px; color: #888; }
+.quote small { display: block; margin-top: 4px; font-size: 7.5px; color: #8a8a8a; }
+.rule { height: 1px; background: #111; margin: 26px 0 22px; }
+.row { display: flex; gap: 12px; align-items: center; margin-bottom: 19px; }
+.ic { width: 22px; height: 22px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #2f2f31; }
+.ic svg { width: 11px; height: 11px; fill: #fff; }
+.row .k { font-size: 7.5px; color: #8a8a8a; margin-bottom: 2px; }
+.row .v { font-size: 10px; color: #111; word-break: break-all; }
+.cap { font-size: 7.5px; color: #555; margin-bottom: 16px; }
+.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+.in { background: #0a66c2; }
+.flag { width: 22px; height: 15px; border-radius: 2px; flex: none; overflow: hidden; display: flex; flex-direction: column; }
+.flag i { flex: 1; } .flag .w { position: relative; background: #fff; }
+.flag .w::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; border-radius: 50%; border: 0.8px solid #06038d; }
+
+/* ---------- main ---------- */
+.main { flex: 1; position: relative; padding: 22px 26px 20px 54px; }
+.line { position: absolute; left: 39px; top: 40px; bottom: 120px; width: 2px; background: #3a3a3d; }
+.sec { position: relative; margin-bottom: 22px; }
+.sec > h2 { font-size: 15px; font-weight: 400; color: #f2f2f2; margin-bottom: 18px; }
+.sec > h2::before { content: ""; position: absolute; left: -26px; top: 1px; width: 18px; height: 18px; border-radius: 50%; background: #3a3a3d; box-shadow: inset 0 0 0 6px #3a3a3d, inset 0 0 0 9px #fff; }
+.sec > h2::before { background: #fff; box-shadow: 0 0 0 5px #3a3a3d; width: 7px; height: 7px; left: -20px; top: 6px; }
+
+.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.proj { background: var(--card); padding: 14px 14px 13px; min-height: 108px; display: flex; flex-direction: column; }
+.proj .top { display: flex; gap: 12px; }
+.proj .logo { width: 56px; height: 38px; flex: none; border-radius: 3px; display: grid; place-items: center; font-weight: 700; font-size: 11px; letter-spacing: -0.2px; line-height: 0.95; text-align: center; }
+.proj h3 { font-size: 10.5px; font-weight: 500; margin-bottom: 4px; }
+.proj p { font-size: 7.6px; color: #c4c6cf; line-height: 1.35; }
+.proj a { margin-top: auto; padding-top: 12px; font-size: 10px; color: #fff; text-decoration: none; }
+
+.exp { display: grid; grid-template-columns: 128px 1fr; column-gap: 18px; row-gap: 20px; padding-left: 12px; position: relative; }
+.exp::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 1px; background: #444; }
+.job { position: relative; }
+.job::before { content: ""; position: absolute; left: -14px; top: 3px; width: 5px; height: 5px; border-radius: 50%; background: #aaa; }
+.job .yr { font-size: 6px; color: #9a9a9f; margin-bottom: 6px; }
+.job .who { display: flex; gap: 8px; align-items: center; }
+.mono { width: 27px; height: 27px; border-radius: 5px; flex: none; display: grid; place-items: center; font-size: 8px; font-weight: 700; color: #fff; }
+.job .t { font-size: 7px; color: #a5a5aa; line-height: 1.25; }
+.job .c { font-size: 7.6px; color: #fff; margin-top: 2px; }
+.desc { font-size: 8.2px; color: #a9a9ae; line-height: 1.38; padding-top: 12px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { background: var(--tile); color: #9c9ca1; font-size: 9.5px; line-height: 1.3; padding: 13px 13px; min-width: 96px; text-align: center; display: grid; place-items: center; min-height: 52px; }
+
+.edu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ed { background: #1f1f21; padding: 11px 12px 9px; min-height: 92px; display: flex; flex-direction: column; justify-content: space-between; }
+.ed .h { display: flex; gap: 8px; align-items: center; font-size: 7.6px; color: #e5e5e5; }
+.ed .h .mono { width: 26px; height: 26px; border-radius: 50%; }
+.ed .h .mono.logo { width: 30px; height: 30px; border-radius: 6px; object-fit: cover; background: #262626; }
+.ed b { font-weight: 400; font-size: 9.8px; line-height: 1.3; color: #f2f2f2; margin-top: 8px; display: block; }
+.ed small { font-size: 6px; color: #8b8b90; }
+
+.tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.tool { background: var(--tile); min-height: 82px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 8px; }
+.tool .tl { width: 31px; height: 31px; border-radius: 6px; display: grid; place-items: center; font-weight: 600; font-size: 15px; }
+.tool b { font-weight: 400; font-size: 9.5px; color: #f0f0f0; }
+.tool small { font-size: 6px; color: #8d8d92; margin-top: -3px; }
+
+@media screen {
+  html { width: auto; height: auto; background: #050506; }
+  body { margin: 48px auto 96px; box-shadow: 0 40px 120px rgba(0,0,0,.7); }
+  .dl { position: fixed; right: 20px; bottom: 20px; z-index: 9; font: 600 14px Outfit, sans-serif; color: #fff; background: #8b6cf6; padding: 12px 20px; border-radius: 999px; text-decoration: none; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+}
+@media print { .dl { display: none; } }
+</style>
+</head>
+<body>
+<aside class="side">
+  <div class="photo"><img src="photo.jpg" alt="Ali Hamza"></div>
+  <div class="name">Ali Hamza</div>
+  <div class="role">AI Motion Graphics Designer</div>
+  <div class="quote">People ignore design that ignores people.<small>Frank Chimero</small></div>
+  <div class="rule"></div>
+
+  <div class="row"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2z" fill="none"/><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 2L12 12.3 19.6 7H4.4zM20 8.6l-8 5.6-8-5.6V17h16V8.6z"/></svg></span><div><div class="k">Email</div><div class="v">ali001hamza@gmail.com</div></div></div>
+  <!--WEBSITE-->
+  <div class="row"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"/></svg></span><div><div class="k">Phone</div><div class="v">+91 93191 57782</div></div></div>
+  <div class="row"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><div><div class="k">Address</div><div class="v">New Delhi, India</div></div></div>
+  <div class="rule"></div>
+
+  <div class="cap">Socials</div>
+  <div class="row"><span class="ic ig"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.3 5.6a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"/></svg></span><div><div class="k">Instagram</div><div class="v">@itshamzaonly</div></div></div>
+  <div class="row"><span class="ic in"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4z"/></svg></span><div><div class="k">LinkedIn</div><div class="v">Ali Hamza</div></div></div>
+  <div class="rule"></div>
+
+  <div class="cap" style="color:#111">Languages</div>
+  <div class="row"><span class="flag"><i style="background:#ff9933"></i><i class="w"></i><i style="background:#138808"></i></span><div><div class="v">Hindi</div><div class="k" style="margin:2px 0 0">Native</div></div></div>
+  <div class="row"><span class="flag" style="background:#012169;position:relative"><svg viewBox="0 0 60 30" width="22" height="15" style="position:absolute"><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg></span><div><div class="v">English</div><div class="k" style="margin:2px 0 0">Professional working</div></div></div>
+</aside>
+
+<main class="main">
+  <div class="line"></div>
+
+  <section class="sec">
+    <h2>Latest projects</h2>
+    <div class="projects">
+      <div class="proj">
+        <div class="top"><div class="logo" style="background:#fff;color:#000;font-size:13px">SHORTS<br>+ LONG</div>
+          <div><h3>SaaS Shorts &amp; Long-form</h3><p>150+ videos for TestMu AI: 60-second Shorts, tutorials, tool guides and product demos.</p></div></div>
+        <a href="../index.html#portfolio" target="_top">View Portfolio</a>
+      </div>
+      <div class="proj">
+        <div class="top"><div class="logo" style="background:#1c4dff;color:#fff;font-size:12px">TestMu AI</div>
+          <div><h3>Rebrand &amp; Logo Animation</h3><p>Idents, launch films and logo animation for the LambdaTest to TestMu AI rebrand.</p></div></div>
+        <a href="../index.html#portfolio" target="_top">View Portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Experience</h2>
+    <div class="exp">
+      <div class="job"><div class="yr">2019 - 2020</div><div class="who"><span class="mono" style="background:#e8e8e8;color:#222;font-size:7px">DEYS</span><div><div class="t">Video Editor<br>Delhi, India</div><div class="c">Dey's Photography</div></div></div></div>
+      <div class="desc">Managed a 4-member team and completed 40+ video projects.<br>Led the editing of wedding films, reels, and event content.</div>
+
+      <div class="job"><div class="yr">2023 - 2024</div><div class="who"><span class="mono" style="background:#3b2bd6;font-size:6px">STICKY</span><div><div class="t">Freelance Video Editor</div><div class="c">Sticky India</div></div></div></div>
+      <div class="desc">Freelanced on campaign motion for Lotus Professionals and Sunday Hotel.<br>Created over 40+ reels that drove brand engagement.</div>
+
+      <div class="job"><div class="yr">2024 - present</div><div class="who"><span class="mono" style="background:#1c4dff;font-size:7px">TMU</span><div><div class="t">AI Motion Graphics<br>Designer</div><div class="c">TestMu AI (formerly LambdaTest)</div></div></div></div>
+      <div class="desc">Design and edit Shorts, long-form tutorials, product demos and brand films for the TestMu AI and KaneAI channels: 150+ videos.<br>Animated the LambdaTest to TestMu AI rebrand idents and launch films.<br>Build AI-assisted, code-driven motion in Remotion with reusable effect, transition and sound kits.</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Skills</h2>
+    <div class="chips">
+      <div class="chip">Motion Design &amp;<br>Animation</div>
+      <div class="chip">2D Motion<br>Design</div>
+      <div class="chip">UI Animation</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Education</h2>
+    <div class="edu">
+      <div class="ed"><div class="h"><img class="mono logo" src="logo-oxford.png" alt="Oxford Public School logo">Oxford Public School</div><div><b>Senior Secondary Education (CBSE)</b><small>Dec 2019</small></div></div>
+      <div class="ed"><div class="h"><img class="mono logo" src="logo-maac.png" alt="MAAC logo">MAAC</div><div><b>Diploma Course in<br>VFX Animation</b><small>2017 - 2020</small></div></div>
+      <div class="ed"><div class="h"><img class="mono logo" src="logo-svu.png" alt="Swami Vivekanand University logo">Swami Vivekanand<br>University</div><div><b>B.COM</b><small>2021 - 2024</small></div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Tools</h2>
+    <div class="tools">
+      <div class="tool"><span class="tl" style="background:#00005b;color:#9999ff;border:1.5px solid #9999ff">Ae</span><b>After Effects</b><small>Motion design powerhouse</small></div>
+      <div class="tool"><span class="tl" style="background:#00005b;color:#9999ff;border:1.5px solid #9999ff;color:#99f;background:#00005b">Pr</span><b>Premiere Pro</b><small>Video editing suite</small></div>
+      <div class="tool"><span class="tl" style="background:#1e1e1e"><svg width="16" height="24" viewBox="0 0 38 57"><path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" fill="#1abcfe"/><path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" fill="#0acf83"/><path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" fill="#ff7262"/><path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" fill="#f24e1e"/><path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" fill="#a259ff"/></svg></span><b>Figma</b><small>UI design, prototyping</small></div>
+      <div class="tool"><span class="tl" style="background:#330000;color:#ff9a00;border:1.5px solid #ff9a00">Ai</span><b>Illustrator</b><small>Vector design</small></div>
+      <div class="tool"><span class="tl" style="background:#001e36;color:#31a8ff;border:1.5px solid #31a8ff">Ps</span><b>Photoshop</b><small>Image editing</small></div>
+      <div class="tool"><span class="tl" style="background:linear-gradient(135deg,#00c4cc,#7d2ae8);border-radius:50%;color:#fff;font-size:14px;font-style:italic;font-family:Georgia,serif">C</span><b>Canva</b><small>Quick social design</small></div>
+      <div class="tool"><span class="tl" style="background:#fff"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12.5 2c.4 3.8 2.9 9.8 6.6 13.7l-6.6.6z" fill="#111"/><path d="M11.4 5.5c-1.6 3.4-4.4 7.4-7.1 10.4l7.1-.2z" fill="#111"/><path d="M2.5 17.6h19l-2.2 3.2H5.1z" fill="#111"/></svg></span><b>Midjourney</b><small>AI image generation</small></div>
+    </div>
+  </section>
+</main>
+<a class="dl" href="../assets/full/Ali-Hamza-Resume.pdf" download>Download PDF</a>
+<script>
+function fit(){var z=Math.min(1,(innerWidth-16)/794);document.body.style.zoom=z;document.body.style.marginTop=(z<1?8:48)+"px";}
+addEventListener("resize",fit);fit();
+</script>
+</body>
+</html>
