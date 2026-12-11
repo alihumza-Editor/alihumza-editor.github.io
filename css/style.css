@@ -1225,3 +1225,15 @@ img.avatar { object-fit: cover; display: block; }
   .brand, .brand::after, .brand img { transition: none; }
   .nav-call:hover svg { animation: none; }
 }
+
+/* Dec 11 (b): logos are white at rest; on hover the card turns light and the real-colour logo fades in.
+   Roll back = restore _backup/before-feedback-2026-12-11/style-whitelogos.css */
+.brand .lg { position: relative; display: grid; place-items: center; }
+.brand .lg img { grid-area: 1 / 1; transition: opacity 0.5s var(--ease), transform 0.6s var(--ease); }
+.brand .lg-c { opacity: 0; }
+.brand.has-logo:hover { background: #f4f2ee; }
+.brand.has-logo:hover .lg-w { opacity: 0; }
+.brand.has-logo:hover .lg-c { opacity: 1; }
+.brand.has-logo:hover > .label { color: #111; opacity: 0.6; }
+.brand.has-logo::after { background: linear-gradient(115deg, transparent 35%, rgba(0, 0, 0, 0.06) 50%, transparent 65%); }
+.brand.has-logo:hover { box-shadow: inset 0 -4px 0 var(--bc); }

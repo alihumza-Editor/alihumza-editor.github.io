@@ -229,7 +229,7 @@
               </div>
             </div>
           </div>`;
-    const brandCard = (b) => `<div class="brand${b.logo ? " has-logo" : ""}${b.wide ? " wide" : ""}" style="--bc:${esc(b.color || "#222")}">${b.logo ? `<img src="${esc(b.logo)}" alt="${esc(b.name)}" loading="lazy" draggable="false">` : `<b>${esc(b.name)}</b>`}<span class="label">${esc(b.name)}</span></div>`;
+    const brandCard = (b) => `<div class="brand${b.logo ? " has-logo" : ""}${b.wide ? " wide" : ""}" style="--bc:${esc(b.color || "#222")}">${b.logo ? `<span class="lg"><img class="lg-w" src="${esc(b.logo)}" alt="${esc(b.name)}" loading="lazy" draggable="false"><img class="lg-c" src="${esc(b.logo.replace("assets/logos/", "assets/logos/c/"))}" alt="" aria-hidden="true" loading="lazy" draggable="false"></span>` : `<b>${esc(b.name)}</b>`}<span class="label">${esc(b.name)}</span></div>`;
     const brandList = S.brands.map((b) => (typeof b === "string" ? { name: b } : b));
     return `
       <section class="hero">
