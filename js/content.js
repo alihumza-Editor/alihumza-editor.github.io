@@ -25,6 +25,8 @@ window.SITE = {
     email: "ali001hamza@gmail.com",
     instagram: "https://www.instagram.com/itshamzaonly/",
     whatsapp: "https://wa.me/919319157782",      // from your resume phone number
+    phone: "+91 93191 57782",                    // shown in the header, About, CTA and footer
+    tel: "+919319157782",
     resume: "resume/resume.html?v=1210",
   },
 
@@ -44,21 +46,31 @@ window.SITE = {
   ],
   tagline: "Edits that feel intentional, not decorative. Video, crafted with obsession.",
 
-  /* ---------- HOME: intro ---------- */
+  /* ---------- HOME: clients strip (logo cards) ----------
+     logo = white/transparent file in assets/logos; color = the card fill on hover.
+     A brand without a logo file shows its name instead. */
   intro: {
-    label: ["01", "Approach", "Shorts + Long-form"],
-    headline: "I'm Ali Hamza based in New Delhi, India.",
-    sub: "I cut scroll-stopping Shorts and long-form videos that make products, people, and pixels move.",
+    label: ["01", "Clients", "Brands + products"],
   },
   brands: [
-    "TestMu AI", "KaneAI", "HyperExecute", "Kane CLI", "Sticky India", "Blenders Pride", "Hyatt",
-    "Andaz", "Gulshan Group", "Sunday Hotels", "Dey's Photography", "Cham Beauty", "Valomora",
+    { name: "TestMu AI", logo: "assets/logos/testmu.svg", color: "#1c4dff", wide: true },
+    { name: "KaneAI", logo: "assets/logos/kaneai.png", color: "#6a3cff" },
+    { name: "HyperExecute", logo: "assets/logos/hyperexecute.png", color: "#00b37e" },
+    { name: "Sticky India", color: "#3b2bd6" },
+    { name: "Blenders Pride", logo: "assets/logos/blenders-pride.png", color: "#7a1f2b" },
+    { name: "Hyatt", logo: "assets/logos/hyatt.svg", wide: true, color: "#2a2a6e" },
+    { name: "Andaz", logo: "assets/logos/andaz.png", wide: true, color: "#111111" },
+    { name: "Gulshan Group", logo: "assets/logos/gulshan.png", wide: true, color: "#a0782c" },
+    { name: "Sunday Hotels", color: "#e2542d" },
+    { name: "Dey's Photography", logo: "assets/logos/deys.png", color: "#444444" },
+    { name: "Cham Beauty", color: "#c2577a" },
+    { name: "Valomora", color: "#2f6f5e" },
   ],
 
   /* ---------- HOME: portfolio ---------- */
   portfolio: {
-    label: ["02", "Portfolio", "2026"],
-    title: ["Latest", "Portfolio"],
+    label: ["02", "Selected work", "2026"],
+    title: ["Fresh", "cuts"],
     sub: "Every video gets its own look. Palette, type, motion and sound, built from the footage up.",
     /* which projects show on the home page, in this order (slugs from the projects list below) */
     home: ["uat-testing-explained", "rebrand-announcement", "our-next-big-step", "ai-agent-evaluation-metrics", "kane-cli-vs-playwright-mcp"],
@@ -86,7 +98,8 @@ window.SITE = {
   /* ---------- HOME: brand reels ----------
      shape: "wide" for 16:9 films, "square" for 1:1 (default is a 9:16 reel).
      One row per brand. Add a brand = add an object; add a reel = add to its reels list.
-     video/poster = muted loop on the card, full = the file that plays with sound. */
+     video/poster = muted loop on the card, full = the file that plays with sound.
+     more: true = left off the home page (still in the 3D ring on the Work page). */
   brandReels: {
     label: ["04", "Brand reels", "Clients + Freelance"],
     title: ["Brand", "reels"],
@@ -113,12 +126,12 @@ window.SITE = {
           { ...clip("sunday-launch"), title: "Hotel launch night", full: "assets/full/sunday-launch.mp4" },
           { ...clip("sunday-postevent"), title: "Post-event reel", full: "assets/full/sunday-postevent.mp4" },
           { ...clip("sunday-jaipur"), title: "Colors of Jaipur", full: "assets/full/sunday-jaipur.mp4" },
-          { ...clip("sunday-vadodara"), title: "Vadodara long weekend", full: "assets/full/sunday-vadodara.mp4" },
-          { ...clip("sunday-daakroom"), title: "Daakroom x Sunday", full: "assets/full/sunday-daakroom.mp4" },
-          { ...clip("sunday-techpanda"), title: "Tech Panda x Kenzani", full: "assets/full/sunday-techpanda.mp4" },
-          { ...clip("sunday-mixology"), title: "Merch station + mixology", full: "assets/full/sunday-mixology.mp4" },
+          { ...clip("sunday-vadodara"), title: "Vadodara long weekend", full: "assets/full/sunday-vadodara.mp4", more: true },
+          { ...clip("sunday-daakroom"), title: "Daakroom x Sunday", full: "assets/full/sunday-daakroom.mp4", more: true },
+          { ...clip("sunday-techpanda"), title: "Tech Panda x Kenzani", full: "assets/full/sunday-techpanda.mp4", more: true },
+          { ...clip("sunday-mixology"), title: "Merch station + mixology", full: "assets/full/sunday-mixology.mp4", more: true },
           { ...clip("sunday-staycations"), title: "Long staycations, Chandigarh", full: "assets/full/sunday-staycations.mp4" },
-          { ...clip("sunday-daakroom2"), title: "Daakroom: retro mania", full: "assets/full/sunday-daakroom2.mp4" },
+          { ...clip("sunday-daakroom2"), title: "Daakroom: retro mania", full: "assets/full/sunday-daakroom2.mp4", more: true },
         ],
       },
       {
@@ -135,8 +148,8 @@ window.SITE = {
           { ...clip("fl-environmanly"), title: "Environmanly", full: "assets/full/fl-environmanly.mp4" },
           { ...clip("fl-pocketfull"), title: "Pocketfull: Mutual funds", full: "assets/full/fl-pocketfull.mp4" },
           { ...clip("fl-earnvsl"), title: "Earn VSL", full: "assets/full/fl-earnvsl.mp4" },
-          { ...clip("fl-grow"), title: "GROW", full: "assets/full/fl-grow.mp4" },
-          { ...clip("fl-trading"), title: "Trading facts", full: "assets/full/fl-trading.mp4" },
+          { ...clip("fl-grow"), title: "GROW", full: "assets/full/fl-grow.mp4", more: true },
+          { ...clip("fl-trading"), title: "Trading facts", full: "assets/full/fl-trading.mp4", more: true },
         ],
       },
     ],
@@ -176,30 +189,13 @@ window.SITE = {
     ],
     heading: ["I'm an AI motion graphics designer at TestMu AI.", "The shorts, the long-forms, and the motion behind both."],
     paragraphs: [
-      "I trained in animation, then spent my first years cutting social campaigns for hotel, lifestyle and beauty brands. Two years in, most of my work is SaaS and developer content: testing tools, AI agents, product demos. The subject is usually a screen, so the edit has to do the storytelling.",
-      "Every video gets its own look. Palette, type, motion and sound are designed from the footage up, not pulled from a template.",
-      "I also build my own toolkit: AI-assisted, code-driven motion in Remotion, reusable effect and transition kits, and a sound library that keeps a fast turnaround sharp.",
+      "I trained in animation and started out cutting social campaigns for hotel, lifestyle and beauty brands. Today most of my work is SaaS and developer content, where the subject is usually a screen, so the edit has to do the storytelling.",
+      "Every video gets its own look, designed from the footage up, and an AI-assisted Remotion toolkit keeps the turnaround fast.",
     ],
   },
 
-  /* ---------- HOME: sticky statement + scrolling clips ----------
-     each inner [ ] is one row: one clip, or two side by side.
-     wide: true = 16:9 clip.  link = where a click goes.  tag = the small label on the clip. */
-  statement: "AI Motion Graphics Designer · Shorts & long-form for SaaS and tech. I turn complex products into clean, high-impact videos. Edit > Words.",
-  reel: [
-    [{ ...clip("uat-hook"), alt: "UAT Testing Explained hook", wide: true, link: "project.html?p=uat-testing-explained", tag: "View project" }],
-    [
-      { ...clip("short-kavita-opus"), alt: "Claude Opus 5.5 Short", link: "assets/full/kavita-opus.mp4", tag: "Play Short" },
-      { ...clip("short-harshit-ignite"), alt: "Microsoft Ignite Short", link: "assets/full/harshit-ignite.mp4", tag: "Play Short" },
-    ],
-    [{ ...clip("hook-codeless"), alt: "Best Codeless Testing Tools hook", wide: true, link: YT("tww898dfKyY"), tag: "Watch full video" }],
-    [{ ...clip("short-kavita-kanecli"), alt: "Kane CLI vs Playwright CLI Short", link: "assets/full/kavita-kanecli.mp4", tag: "Play Short" }],
-    [{ ...clip("motion-rebrand"), alt: "Rebrand Announcement", wide: true, link: "assets/full/rebrand-announcement.mp4", tag: "Play film" }],
-  ],
-
-  /* ---------- HOME: stats ---------- */
+  /* ---------- HOME: stats (top of the Experience section) ---------- */
   stats: {
-    label: ["07", "Stats", "Fun facts"],
     items: [                                           // ← CHANGE if your real numbers differ
       { value: 150, suffix: "+", label: "Videos edited" },
       { value: 1500, suffix: "+", label: "Hours in the timeline" },
@@ -210,7 +206,7 @@ window.SITE = {
 
   /* ---------- HOME: experience ---------- */
   experience: {
-    label: ["08", "Experience", "2019 - Present"],
+    label: ["07", "Experience", "Since 2019"],
     title: "Experience",
     items: [
       {
@@ -234,24 +230,21 @@ window.SITE = {
     ],
   },
 
-  /* ---------- HOME: resume ---------- */
-  resumeSec: {
-    label: ["09", "Resume", "PDF"],
-    title: "Resume",
-    text: "Experience, skills, education and tools on one page. Click to open it in your browser.",
-  },
-
-  /* ---------- HOME: tools ---------- */
+  /* ---------- HOME: toolkit (icon grid inside the Experience section) ----------
+     icon = a key from toolIcons in site.js */
   tools: {
-    label: ["10", "Toolkit", "Daily drivers"],
-    title: "Stack & Tools",
+    title: "Toolkit",
     items: [
-      { name: "Claude Code", role: "AI co-pilot", tag: "Daily", text: "Plans storyboards, writes the motion scenes and automates the repetitive parts of the edit." },
-      { name: "Remotion", role: "Code-driven motion", tag: "Daily", text: "Motion graphics written as React. Every card, caption and transition is a component, so a look can be rebuilt, re-timed and re-rendered in minutes." },
-      { name: "After Effects", role: "Motion graphics & compositing", tag: "Motion", text: "Logo animations, keyframed motion, compositing and clean-up when a shot needs hands-on work." },
-      { name: "Premiere Pro", role: "Video editing suite", tag: "Daily", text: "Assembly cuts, retake clean-up and long-form timelines before the motion pass." },
-      { name: "Figma & Illustrator", role: "Design", tag: "Design", text: "Storyboards, UI rebuilds and vector assets that get animated in the motion pass." },
-      { name: "Photoshop", role: "Stills & thumbnails", tag: "Design", text: "Thumbnails, cut-outs and the still assets that feed the motion work." },
+      { name: "Claude Code", role: "AI co-pilot", icon: "claude" },
+      { name: "Remotion", role: "Code-driven motion", icon: "remotion" },
+      { name: "After Effects", role: "Motion & compositing", icon: "ae" },
+      { name: "Premiere Pro", role: "Editing", icon: "pr" },
+      { name: "Higgsfield", role: "AI video", icon: "higgsfield" },
+      { name: "Figma", role: "Storyboards & UI", icon: "figma" },
+      { name: "Illustrator", role: "Vector assets", icon: "ai" },
+      { name: "Photoshop", role: "Stills & thumbnails", icon: "ps" },
+      { name: "Midjourney", role: "AI images", icon: "midjourney" },
+      { name: "Envato", role: "Stock & templates", icon: "envato" },
     ],
   },
 
@@ -260,7 +253,7 @@ window.SITE = {
      The section stays hidden while this list is empty.
      Example: { topic: "Project name", date: "08 Dec 2026", text: "{me} great work on this one.", name: "Teammate name", channel: "youtube-work" }, */
   slack: {
-    label: ["11", "Kind words", "Slack"],
+    label: ["08", "Kind words", "Slack"],
     title: "Straight from Slack",
     me: "Hamza",
     /* Slack profile photos (people not listed here show initials) */
@@ -312,11 +305,7 @@ window.SITE = {
     title: ["Let's work", "together"],
     /* cut + color make the small poster above the footer. Remove cut to show the plain photo. */
     media: { image: A + "me-contact.jpg", alt: "Ali Hamza" },
-    lines: [
-      "AI Motion Graphics Designer · Shorts & long-form for SaaS and tech.",
-      "I turn complex products into clean, high-impact videos.",
-      "Edit > Words.",
-    ],
+    line: "Shorts & long-form for SaaS and tech. Call, WhatsApp or mail.",
   },
 
   /* ---------- CONTACT page ---------- */

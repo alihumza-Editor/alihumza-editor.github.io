@@ -26,7 +26,25 @@
     globe: '<svg viewBox="0 0 32 24" fill="none" stroke="#fff" stroke-width="1.500"><ellipse cx="16" cy="12" rx="14" ry="10"/><ellipse cx="16" cy="12" rx="6" ry="10"/><path d="M2 12h28M4.500 6.500h23M4.500 17.500h23M16 2v20"/></svg>',
     badge: '<svg viewBox="0 0 24 24"><path fill="#1d9bf0" d="m12 1.500 2.600 2.100 3.300-.300.900 3.200 2.900 1.700-1.300 3.100 1.300 3.100-2.900 1.700-.900 3.200-3.300-.300L12 21.100l-2.600-2.100-3.300.300-.900-3.200-2.900-1.700 1.300-3.100-1.300-3.100 2.900-1.700.900-3.200 3.300.300z"/><path d="m8 11.600 2.700 2.700L16 9" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     slack: '<svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round"><path d="M4.500 1.500 3.500 10.500M8.500 1.500l-1 9M1.500 4.200h9.500M1 7.800h9.500"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.600 10.800a15.100 15.100 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.250 11.400 11.400 0 0 0 3.600.570 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.200 2.460.570 3.600a1 1 0 0 1-.250 1z"/></svg>',
+    wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.300-.200-3 .800.800-2.900-.200-.300A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.200-.100-1.500-.700-1.700-.800s-.400-.100-.600.100l-.800 1c-.100.200-.300.200-.500.100a6.700 6.700 0 0 1-3.300-2.900c-.200-.400.200-.400.700-1.300.100-.200 0-.300 0-.400l-.800-1.900c-.200-.500-.400-.400-.600-.400h-.500a1 1 0 0 0-.700.300 3 3 0 0 0-.900 2.200 5.200 5.200 0 0 0 1.100 2.700 11.800 11.800 0 0 0 4.500 4c1.700.700 2.300.800 3.200.700a2.700 2.700 0 0 0 1.800-1.300 2.200 2.200 0 0 0 .200-1.300c-.100-.100-.200-.200-.400-.300z"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
   };
+
+  /* coloured product icons for the Toolkit grid (each draws its own tile) */
+  const toolIcons = {
+    claude: `<svg viewBox="-12 -12 24 24"><g stroke="#d97757" stroke-width="2.400" stroke-linecap="round">${[[0, 10], [33, 8.500], [68, 10], [104, 8], [140, 10], [176, 8.500], [212, 10], [248, 8], [288, 9.500], [324, 8.500]].map(([a, l]) => `<line x1="0" y1="-2.200" x2="0" y2="-${l}" transform="rotate(${a})"/>`).join("")}</g></svg>`,
+    remotion: '<svg viewBox="0 0 24 24"><path d="M7.500 4.200c-1.300-.800-3 .200-3 1.700v12.200c0 1.500 1.700 2.500 3 1.700l10.200-6.100a2 2 0 0 0 0-3.400z" fill="#0b84f3"/><path d="M8.500 8.300v7.400l6.100-3.700z" fill="#fff" opacity=".9"/></svg>',
+    ae: '<b style="color:#9999ff">Ae</b>',
+    pr: '<b style="color:#9999ff">Pr</b>',
+    ai: '<b style="color:#ff9a00">Ai</b>',
+    ps: '<b style="color:#31a8ff">Ps</b>',
+    higgsfield: '<b style="color:#d4ff3a">H</b>',
+    figma: '<svg viewBox="0 0 38 57"><path d="M19 28.500a9.500 9.500 0 1 1 19 0 9.500 9.500 0 0 1-19 0z" fill="#1abcfe"/><path d="M0 47.500A9.500 9.500 0 0 1 9.500 38H19v9.500a9.500 9.500 0 1 1-19 0z" fill="#0acf83"/><path d="M19 0v19h9.500a9.500 9.500 0 1 0 0-19H19z" fill="#ff7262"/><path d="M0 9.500A9.500 9.500 0 0 0 9.500 19H19V0H9.500A9.500 9.500 0 0 0 0 9.500z" fill="#f24e1e"/><path d="M0 28.500A9.500 9.500 0 0 0 9.500 38H19V19H9.500A9.500 9.500 0 0 0 0 28.500z" fill="#a259ff"/></svg>',
+    midjourney: '<svg viewBox="0 0 24 24"><path d="M12.500 2c.400 3.800 2.900 9.800 6.600 13.700l-6.600.6z" fill="#fff"/><path d="M11.400 5.500c-1.600 3.400-4.400 7.400-7.100 10.400l7.100-.2z" fill="#fff"/><path d="M2.500 17.600h19l-2.200 3.200H5.100z" fill="#fff"/></svg>',
+    envato: '<svg viewBox="0 0 24 24"><path d="M17.800 2.600c1.600 5.200-1 12.600-7.400 16.200-2.400 1.300-4.600 1.400-5.800.4C3.300 18 3 15.600 4.300 13.200 7.500 7.200 14 3.300 17.800 2.600z" fill="#82b541"/><path d="M5 20.800c.9-1.400 2-2.300 3.200-2.700" stroke="#82b541" stroke-width="1.600" fill="none" stroke-linecap="round"/></svg>',
+  };
+  const toolTile = { ae: "#00005b", pr: "#00005b", ai: "#330000", ps: "#001e36", higgsfield: "#0f0f0f", claude: "#f3efe6", remotion: "#e9f3ff", figma: "#1e1e1e", midjourney: "#111", envato: "#1c1c1c" };
 
   /* ---------- shared pieces ---------- */
   const nav = (inner) => `
@@ -35,8 +53,20 @@
       ${inner
         ? '<button class="close" data-menu-close aria-label="Close menu">&times;</button>'
         : '<button class="dots" data-menu-open aria-label="Open menu"><i></i><i></i><i></i><i></i></button>'}
-      <a class="pill" href="${U.contact}">Contact now</a>
+      <div class="nav-r">
+        ${S.links.tel ? `<a class="nav-call" href="tel:${esc(S.links.tel)}" aria-label="Call ${esc(S.links.phone)}">${icon.phone}<span>${esc(S.links.phone)}</span></a>` : ""}
+        ${S.links.resume ? `<a class="pill nav-cv" href="${esc(S.links.resume)}" target="_blank" rel="noopener">Resume</a>` : ""}
+        <a class="pill solid nav-contact" href="${U.contact}">Contact now</a>
+      </div>
     </header>`;
+
+  /* phone, WhatsApp, email and resume as one row of buttons (About, CTA) */
+  const reach = (cls = "") => `
+      <div class="reach ${cls}">
+        ${S.links.tel ? `<a class="reach-btn" href="tel:${esc(S.links.tel)}">${icon.phone}<span>${esc(S.links.phone)}</span></a>` : ""}
+        ${S.links.whatsapp ? `<a class="reach-btn" href="${esc(S.links.whatsapp)}" target="_blank" rel="noopener">${icon.wa}<span>WhatsApp</span></a>` : ""}
+        ${S.links.resume ? `<a class="reach-btn solid" href="${esc(S.links.resume)}" target="_blank" rel="noopener">${icon.doc}<span>Resume</span></a>` : ""}
+      </div>`;
 
   const menu = () => `
     <div class="menu" id="menu" aria-hidden="true">
@@ -99,10 +129,12 @@
         <div class="cta-media fx ${S.cta.media.cut ? "poster" : ""}" style="--c:${esc(S.cta.media.color || "#111")}">${S.cta.media.cut ? `<img src="${esc(S.cta.media.cut)}" alt="${esc(S.cta.media.alt || "")}" loading="lazy">` : media(S.cta.media)}</div>
         <div class="label fx">${S.footerRoles.map(esc).join("<br>")}</div>
       </div>
-      <p class="h-sm fx">${S.cta.lines.map(esc).join("<br>")}</p>
-      ${S.links.instagram
-        ? `<a class="link-up fx" href="${esc(S.links.instagram)}" target="_blank" rel="noopener">Instagram ${icon.up}</a>`
-        : `<a class="link-up fx" href="mailto:${esc(S.links.email)}">${esc(S.links.email)} ${icon.up}</a>`}
+      ${S.cta.line ? `<p class="body fx cta-line">${esc(S.cta.line)}</p>` : ""}
+      <div class="fx">${reach("center")}</div>
+      <div class="cta-links fx">
+        <a class="link-up" href="mailto:${esc(S.links.email)}">${esc(S.links.email)} ${icon.up}</a>
+        ${S.links.instagram ? `<a class="link-up" href="${esc(S.links.instagram)}" target="_blank" rel="noopener">Instagram ${icon.up}</a>` : ""}
+      </div>
     </section>`;
 
   const foot = () => `
@@ -110,6 +142,10 @@
       ${giant()}
       <div class="foot-row">
         <a href="${S.links.instagram ? esc(S.links.instagram) : U.contact}"${ext(S.links.instagram)}>${esc(S.handle)}</a>
+        <span class="foot-mid">
+          ${S.links.tel ? `<a href="tel:${esc(S.links.tel)}">${esc(S.links.phone)}</a>` : ""}
+          ${S.links.resume ? `<a href="${esc(S.links.resume)}" target="_blank" rel="noopener">Resume ${icon.up}</a>` : ""}
+        </span>
         <a href="#top">Back to top</a>
       </div>
     </footer>`;
@@ -193,7 +229,8 @@
               </div>
             </div>
           </div>`;
-    const reelRows = S.reel.map((row) => (row.length > 1 ? `<div class="clip-pair">${row.map(clip).join("")}</div>` : clip(row[0]))).join("");
+    const brandCard = (b) => `<div class="brand${b.logo ? " has-logo" : ""}${b.wide ? " wide" : ""}" style="--bc:${esc(b.color || "#222")}">${b.logo ? `<img src="${esc(b.logo)}" alt="${esc(b.name)}" loading="lazy" draggable="false">` : `<b>${esc(b.name)}</b>`}<span class="label">${esc(b.name)}</span></div>`;
+    const brandList = S.brands.map((b) => (typeof b === "string" ? { name: b } : b));
     return `
       <section class="hero">
         <div class="hero-grid"><canvas></canvas></div>
@@ -211,13 +248,9 @@
         ${S.heroPhoto ? `<div class="hero-media hero-photo" data-parallax><img src="${esc(S.heroPhoto)}" alt="${esc(S.name.full)}" loading="eager"></div>` : ""}
       </section>
 
-      <section class="section">
+      <section class="section clients">
         ${labelRow(S.intro.label)}
-        <div class="intro">
-          <h2 class="h-lg" data-words>${esc(S.intro.headline)}</h2>
-          <p class="body fx">${esc(S.intro.sub)}</p>
-        </div>
-        <div class="ticker"><div class="track">${[...S.brands, ...S.brands, ...S.brands, ...S.brands].map((b) => `<div class="brand">${esc(b)}</div>`).join("")}</div></div>
+        <div class="ticker"><div class="track">${[...brandList, ...brandList].map(brandCard).join("")}</div></div>
       </section>
 
       <section class="section" id="portfolio">
@@ -255,7 +288,7 @@
           <p class="fx">${esc(S.brandReels.sub)}</p>
         </div>
         <div class="brand-rows">
-          ${S.brandReels.brands.map((b, i) => `
+          ${S.brandReels.brands.map((b) => ({ ...b, reels: b.reels.filter((r) => !r.more) })).filter((b) => b.reels.length).map((b, i) => `
           <div class="brand-row fx">
             <div class="brand-meta">
               <span class="label dim">${String(i + 1).padStart(2, "0")}</span>
@@ -303,40 +336,22 @@
           <h3 class="h-sm fx">${S.about.heading.map(esc).join("<br>")}</h3>
           ${S.about.reel ? `<div class="about-reel fx" data-about-reel><video src="${esc(S.about.reel.src)}" poster="${esc(S.about.reel.poster)}" muted loop playsinline autoplay preload="metadata"></video><button class="about-sound label" type="button" data-sound>Sound on</button></div>` : ""}
           ${S.about.paragraphs.map((p) => `<p class="body fx">${esc(p)}</p>`).join("")}
-          ${S.links.resume
-            ? `<a class="pill solid fx" href="${esc(S.links.resume)}" target="_blank" rel="noopener">View resume</a>`
-            : `<a class="pill solid fx" href="${U.contact}">Get in touch</a>`}
+          <div class="fx">${reach()}</div>
         </div>
       </section>
 
-      <section class="reel" data-reel>
-        <div class="reel-pin"><h2 data-reel-words>${esc(S.statement)}</h2></div>
-        <div class="reel-items">
-          ${reelRows}
-        </div>
-      </section>
-
-      <section class="section">
-        ${labelRow(S.stats.label)}
-        <div class="stats">${S.stats.items.map((s) => `<div class="stat fx"><b data-count="${s.value}" data-suffix="${esc(s.suffix)}">0${esc(s.suffix)}</b><div class="label dim">${esc(s.label)}</div></div>`).join("")}</div>
-      </section>
-
-      <section class="section">
+      <section class="section" id="experience">
         ${labelRow(S.experience.label)}
+        <div class="stats">${S.stats.items.map((s) => `<div class="stat fx"><b data-count="${s.value}" data-suffix="${esc(s.suffix)}">0${esc(s.suffix)}</b><div class="label dim">${esc(s.label)}</div></div>`).join("")}</div>
         <div class="split"><h2 class="h-md fx">${esc(S.experience.title)}</h2><div class="rows">${rows(S.experience.items, "years")}</div></div>
-      </section>
-
-      ${S.resumeSec && S.links.resume ? `<section class="section" id="resume">
-        ${labelRow(S.resumeSec.label)}
-        <div class="split resume-split">
-          <div><h2 class="h-md fx">${esc(S.resumeSec.title)}</h2><p class="body fx resume-text">${esc(S.resumeSec.text)}</p></div>
-          <a class="resume-link fx" href="${esc(S.links.resume)}" target="_blank" rel="noopener" data-cursor><span><b>Ali Hamza</b><small class="label dim">Resume · 2026</small></span><span class="label">Open ↗</span></a>
+        <div class="split toolkit"><h2 class="h-md fx">${esc(S.tools.title)}</h2>
+          <div class="tools-grid">${S.tools.items.map((t, i) => `
+            <div class="tool fx" style="--i:${i}">
+              <span class="tool-ic" style="--tb:${esc(toolTile[t.icon] || "#1c1c1c")}">${toolIcons[t.icon] || `<b>${esc(t.name[0])}</b>`}</span>
+              <span class="tool-t"><b>${esc(t.name)}</b><small class="label dim">${esc(t.role)}</small></span>
+            </div>`).join("")}
+          </div>
         </div>
-      </section>` : ""}
-
-      <section class="section">
-        ${labelRow(S.tools.label)}
-        <div class="split"><h2 class="h-md fx">${esc(S.tools.title)}</h2><div class="rows">${rows(S.tools.items, "tag")}</div></div>
       </section>
 
       ${S.slack.items.length ? `<section class="section">
