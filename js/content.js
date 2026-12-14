@@ -805,6 +805,21 @@ window.SITE = {
       ],
     },
     {
+      slug: "playwright-cli-short", type: "short",
+      title: "Playwright CLI for Coding Agents: 5 Commands",
+      category: "Short | 9:16",
+      date: "December 2026",
+      subtitle: "The five commands an AI agent uses most, in one minute",
+      year: "2026", client: "TestMu AI", format: "9:16 · 63 s",
+      link: YTS("Gj3qhUU_Pa8"),
+      card: clip("sq-pwcli"),
+      sections: [
+        { h: "Brief", p: "Show the five Playwright CLI commands a coding agent uses most: open, snapshot, click, fill and screenshot." },
+        { h: "Design", p: "A soft pink look with bold magenta keyword captions, live command chips and numbered full-screen slides for each command." },
+        { h: "Edit", p: "Each command gets its own beat: the typed command, then what it does, like the snapshot list where every element gets a short ref." },
+      ],
+    },
+    {
       slug: "black-box-testing-short", type: "short",
       title: "What Is Black Box Testing?",
       category: "Short | 9:16",
