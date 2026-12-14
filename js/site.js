@@ -967,6 +967,74 @@
   }
 
   // About "composition": three photo layers on a small timeline. The playhead picks the front layer.
+  /* clients logo strip: drifts on its own; drag / swipe with a thumb to take control, momentum, then the drift resumes */
+  $$(".clients .ticker").forEach((tk) => {
+    const tr = tk.querySelector(".track");
+    if (!tr) return;
+    tr.style.animation = "none";
+    tk.classList.add("js-drag");
+    const SPEED = reduce ? 0 : 28; // px per second, about the old 55 s loop
+    let x = 0, vel = 0, drag = null, hover = false, held = 0, raf = 0, last = 0, vis = true;
+    const half = () => tr.scrollWidth / 2 || 1;
+    const wrap = () => { const h = half(); x = ((x % h) + h) % h; };
+    const loop = (t) => {
+      const dt = Math.min(0.05, (t - last) / 1000);
+      last = t;
+      if (!drag) {
+        x += vel * dt;
+        vel *= Math.pow(0.03, dt); // momentum fades over about a second
+        if (Math.abs(vel) < 4) vel = 0;
+        const auto = hover || t < held ? 0 : SPEED;
+        x += auto * dt * (vel === 0 ? 1 : 0.3);
+      }
+      wrap();
+      tr.style.transform = `translate3d(${(-x).toFixed(2)}px,0,0)`;
+      raf = vis && my === gen ? requestAnimationFrame(loop) : 0;
+    };
+    const wake = () => { if (vis && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+    tk.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: x, lx: e.clientX, lt: e.timeStamp, on: false };
+      vel = 0;
+    }, sig);
+    tk.addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+      if (!drag.on) {
+        if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
+        drag.on = true;
+        tk.classList.add("dragging");
+        try { tk.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      x = drag.x0 - dx;
+      const dt = Math.max(1, e.timeStamp - drag.lt);
+      vel = vel * 0.6 + (-(e.clientX - drag.lx) / dt) * 1000 * 0.4;
+      drag.lx = e.clientX; drag.lt = e.timeStamp;
+    }, sig);
+    const end = (e) => {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      const was = drag.on;
+      drag = null;
+      tk.classList.remove("dragging");
+      if (!was) vel = 0;
+      held = performance.now() + 1200; // brief pause before the drift picks up again
+      vel = Math.max(-2500, Math.min(2500, vel));
+    };
+    tk.addEventListener("pointerup", end, sig);
+    tk.addEventListener("pointercancel", end, sig);
+    tk.addEventListener("lostpointercapture", end, sig);
+    // a drag must not count as a click on a logo card
+    tk.addEventListener("click", (e) => { if (tk._moved) { e.preventDefault(); e.stopPropagation(); } }, { capture: true, signal: ac.signal });
+    tk.addEventListener("pointerdown", () => (tk._moved = false), sig);
+    tk.addEventListener("pointermove", () => { if (drag && drag.on) tk._moved = true; }, sig);
+    if (canHover) {
+      tk.addEventListener("mouseenter", () => (hover = true), sig);
+      tk.addEventListener("mouseleave", () => (hover = false), sig);
+    }
+    watch(new IntersectionObserver(([e]) => { vis = e.isIntersecting; wake(); })).observe(tk);
+    wake();
+  });
+
   /* about reel: tap for sound */
   $$("[data-about-reel]").forEach((box) => {
     const v = box.querySelector("video"), b = box.querySelector("[data-sound]");

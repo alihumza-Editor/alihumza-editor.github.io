@@ -1160,6 +1160,10 @@ img.avatar { object-fit: cover; display: block; }
 /* clients strip: brand-coloured logo cards */
 .clients .ticker { margin-top: 56px; }
 .clients .track { animation-duration: 55s; }
+.clients .ticker.js-drag { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.clients .ticker.js-drag .track { will-change: transform; }
+.clients .ticker.js-drag img { -webkit-user-drag: none; pointer-events: none; }
+.clients .ticker.dragging { cursor: grabbing; }
 .brand { position: relative; overflow: hidden; color: #f2f2f2; background: color-mix(in srgb, var(--bc) 26%, #0c0c0c);
   transition: background 0.5s var(--ease), transform 0.5s var(--ease); }
 .brand::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%);
