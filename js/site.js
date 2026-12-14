@@ -974,19 +974,17 @@
     tr.style.animation = "none";
     tk.classList.add("js-drag");
     const SPEED = reduce ? 0 : 28; // px per second, about the old 55 s loop
-    let x = 0, vel = 0, drag = null, hover = false, held = 0, raf = 0, last = 0, vis = true;
+    let x = 0, vel = 0, glide = null, drag = null, hover = false, held = 0, raf = 0, last = 0, vis = true;
     const half = () => tr.scrollWidth / 2 || 1;
     const wrap = () => { const h = half(); x = ((x % h) + h) % h; };
     const loop = (t) => {
       const dt = Math.min(0.05, (t - last) / 1000);
       last = t;
-      if (!drag) {
-        x += vel * dt;
-        vel *= Math.pow(0.03, dt); // momentum fades over about a second
-        if (Math.abs(vel) < 4) vel = 0;
-        const auto = hover || t < held ? 0 : SPEED;
-        x += auto * dt * (vel === 0 ? 1 : 0.3);
-      }
+      if (glide) {
+        const p = Math.min(1, (t - glide.t0) / glide.dur), e = 1 - Math.pow(1 - p, 3);
+        x = glide.from + (glide.to - glide.from) * e;
+        if (p >= 1) glide = null;
+      } else if (!drag && !hover && t >= held) x += SPEED * dt;
       wrap();
       tr.style.transform = `translate3d(${(-x).toFixed(2)}px,0,0)`;
       raf = vis && my === gen ? requestAnimationFrame(loop) : 0;
@@ -995,7 +993,7 @@
     tk.addEventListener("pointerdown", (e) => {
       if (e.pointerType === "mouse" && e.button !== 0) return;
       drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: x, lx: e.clientX, lt: e.timeStamp, on: false };
-      vel = 0;
+      vel = 0; glide = null;
     }, sig);
     tk.addEventListener("pointermove", (e) => {
       if (!drag || e.pointerId !== drag.id) return;
@@ -1013,12 +1011,19 @@
     }, sig);
     const end = (e) => {
       if (!drag || (e && e.pointerId !== drag.id)) return;
-      const was = drag.on;
+      const was = drag.on, moved = x - drag.x0;
       drag = null;
       tk.classList.remove("dragging");
-      if (!was) vel = 0;
-      held = performance.now() + 1200; // brief pause before the drift picks up again
-      vel = Math.max(-2500, Math.min(2500, vel));
+      const now = performance.now();
+      if (was) {
+        // one swipe = move about 2-3 logos further in the swipe direction
+        const c = tr.children[0], stepW = c ? c.getBoundingClientRect().width + 10 : 160;
+        const dir = Math.sign(moved || vel) || 1;
+        const extra = dir * Math.max(stepW * 2.5 - Math.abs(moved), stepW * 0.5) + Math.max(-stepW * 0.5, Math.min(stepW * 0.5, vel * 0.05));
+        glide = { from: x, to: x + extra, t0: now, dur: 700 };
+      }
+      vel = 0;
+      held = now + (was ? 700 : 0) + 1200; // brief pause before the drift picks up again
     };
     tk.addEventListener("pointerup", end, sig);
     tk.addEventListener("pointercancel", end, sig);
