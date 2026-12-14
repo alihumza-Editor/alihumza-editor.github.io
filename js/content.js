@@ -84,6 +84,7 @@ window.SITE = {
     title: ["Shorts,", "on repeat"],
     sub: "Sixty seconds, one idea, one look. Pick a strip to open it, then click to watch the full Short.",
     items: [
+      { ...clip("short-pwcli"), title: "Playwright CLI for Coding Agents: 5 Commands", side: "Playwright CLI", link: YTS("Gj3qhUU_Pa8") },
       { ...clip("short-blackbox"), title: "What Is Black Box Testing?", side: "Black Box Testing", link: YTS("v0ycZy6QQXA") },
       { ...clip("short-android"), title: "Android Emulator Online", side: "Android Emulator", link: YTS("9fpNkWMox54") },
       { ...clip("short-pwmcp"), title: "Playwright MCP + Claude Code", side: "Playwright MCP", link: YTS("hvIFm4330Bc") },
