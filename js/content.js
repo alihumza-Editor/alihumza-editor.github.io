@@ -73,7 +73,7 @@ window.SITE = {
     title: ["Fresh", "cuts"],
     sub: "Every video gets its own look. Palette, type, motion and sound, built from the footage up.",
     /* which projects show on the home page, in this order (slugs from the projects list below) */
-    home: ["uat-testing-explained", "rebrand-announcement", "our-next-big-step", "ai-agent-evaluation-metrics", "kane-cli-vs-playwright-mcp"],
+    home: ["uat-testing-explained", "rebrand-announcement", "our-next-big-step", "ai-agent-evaluation-metrics", "real-time-testing", "kane-cli-vs-playwright-mcp"],
   },
 
   /* ---------- HOME: Shorts strip ----------
