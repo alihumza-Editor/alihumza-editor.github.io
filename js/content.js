@@ -73,7 +73,7 @@ window.SITE = {
     title: ["Fresh", "cuts"],
     sub: "Every video gets its own look. Palette, type, motion and sound, built from the footage up.",
     /* which projects show on the home page, in this order (slugs from the projects list below) */
-    home: ["uat-testing-explained", "rebrand-announcement", "our-next-big-step", "ai-agent-evaluation-metrics", "real-time-testing"],
+    home: ["uat-testing-explained", "rebrand-announcement", "our-next-big-step", "ai-agent-evaluation-metrics", "iphone-simulator-lime"],
   },
 
   /* ---------- HOME: Shorts strip ----------
@@ -491,6 +491,21 @@ window.SITE = {
         { h: "Brief", p: "Three recorded parts merged into a single countdown of five tools, each needing its own moment without the video feeling like five separate videos." },
         { h: "Design", p: "Tool names sit huge behind the speaker's head, bubble labels point at him from the side, and a warm paper canvas holds the comparison cards and node maps." },
         { h: "Edit", p: "Joins between the three parts are hidden under graphics, and chapter cards reset the viewer's attention at every tool." },
+      ],
+    },
+    {
+      slug: "iphone-simulator-lime", type: "long",
+      title: "iPhone Simulator on Windows",
+      category: "Long-form | Product Demo",
+      date: "December 2026",
+      subtitle: "Test on an iPhone from any Windows PC, in a lime and liquid-glass look",
+      year: "2026", client: "TestMu AI", format: "16:9 · 6 min",
+      link: "assets/full/iphonesim-lime.mp4",
+      card: clip("long-iphonesim-lime"),
+      sections: [
+        { h: "Brief", p: "Explain what an iPhone simulator is, then walk through every device control on TestMu AI, from rotate and geolocation to the Safari Web Inspector." },
+        { h: "Design", p: "Lime accents on outdoor backdrops, Apple-style liquid glass cards, huge words behind the speaker's head and a lime ribbon that wraps the phone." },
+        { h: "Edit", p: "Each demo step is synced to the line that describes it. Cards reveal through a lime block wipe, and the speaker morphs from full frame into a glass tile." },
       ],
     },
     {
