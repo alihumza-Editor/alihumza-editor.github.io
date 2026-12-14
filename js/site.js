@@ -183,8 +183,8 @@
   /* ---------- pages ---------- */
   const home = () => {
     const bySlug = (s) => S.projects.find((p) => p.slug === s);
-    const P = ((S.portfolio.home || []).map(bySlug).filter(Boolean).length ? S.portfolio.home.map(bySlug).filter(Boolean) : S.projects).slice(0, 6);
-    const layout = ["full", "", "", "", "", "full"];
+    const P = ((S.portfolio.home || []).map(bySlug).filter(Boolean).length ? S.portfolio.home.map(bySlug).filter(Boolean) : S.projects).slice(0, 5);
+    const layout = ["full-tablet", "full-tablet", "", "", "full"];
     const year = new Date().getFullYear();
     /* reference layout: thread and milestone cards fill a whole column, short messages stack two per column */
     const wallCols = [];
