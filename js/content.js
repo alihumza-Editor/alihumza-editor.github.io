@@ -73,14 +73,71 @@ window.SITE = {
     title: ["Fresh", "cuts"],
     sub: "Every video gets its own look. Palette, type, motion and sound, built from the footage up.",
     /* which projects show on the home page, in this order (slugs from the projects list below) */
-    home: ["uat-testing-explained", "rebrand-announcement", "our-next-big-step", "ai-agent-evaluation-metrics", "iphone-simulator-lime"],
+    home: ["our-next-big-step", "ai-agent-evaluation-metrics", "iphone-simulator-lime"],
+  },
+
+  /* ---------- HOME: long-form spiral ----------
+     Click a card to open it big. Title, date, run time and link come from the projects list below (p = its slug).
+     clip  = loop in assets/orbit (cut by tools/cut_orbit.py)
+     look  = "band" (words on top) | "strip" (words down the side) | "full" (video edge to edge)
+     line  = the two lines printed on the card, color = card + light colour, ink = text on that colour
+     stats = two true numbers for the open card */
+  longform: {
+    label: ["03", "Long-form", "16:9"],
+    title: ["Long-form,", "in orbit"],
+    sub: "Fourteen YouTube explainers and demos, circling one light. Scroll or drag to spin, click a card to open it.",
+    brand: ["Ali Hamza", "Motion designer and editor, New Delhi"],
+    items: [
+      { p: "uat-testing-explained", clip: "uat", name: "UAT, Explained", look: "band", line: ["The last check", "before launch"], color: "#f2412c", ink: "#ffffff",
+        text: "User acceptance testing for someone who has never run one. Key words sit huge behind the speaker, and one fictional expense app carries every example.",
+        stats: [["10 min", "run time"], ["4 sec", "for the hook to land"]] },
+      { p: "iphone-simulator-lime", clip: "iphonesim-lime", name: "iPhone on Windows", look: "strip", line: ["No Mac?", "No problem."], color: "#b4f03a", ink: "#0d1204",
+        text: "Lime accents on outdoor backdrops, liquid-glass cards and huge words behind the speaker. Every device control is synced to the line that describes it.",
+        stats: [["6 min", "run time"], ["2 looks", "from one shoot"]] },
+      { p: "best-usability-testing-tools", clip: "usability", name: "Usability Tools", look: "full", line: ["Watch a real", "person use it"], color: "#8b45ff", ink: "#ffffff",
+        text: "Four platforms for teams who have never run a usability test. Purple highlight captions, title words behind the speaker and a paper grid for every tool.",
+        stats: [["12 min", "run time"], ["15", "chapter cards"]] },
+      { p: "five-qa-tools-saas", clip: "five-qa", name: "5 QA Tools", look: "band", line: ["The QA stack,", "on one grid"], color: "#ff6a13", ink: "#1a0b02",
+        text: "A Swiss grid of paper, ink and orange, picked by the client from a Pinterest board. Each tool gets its own grid card.",
+        stats: [["6 min", "run time"], ["5 tools", "one grid"]] },
+      { p: "ai-agent-evaluation-metrics", clip: "agent-eval", name: "AI Agent Metrics", look: "full", line: ["Is your agent", "actually good?"], color: "#5546ff", ink: "#ffffff",
+        text: "Three phone recordings became one clear explainer. Every metric gets its own motion card, so the talk never sits on a static shot.",
+        stats: [["11 min", "run time"], ["3 clips", "from a phone, one story"]] },
+      { p: "user-story-to-playwright", clip: "user-story-pw", name: "Story to Tests", look: "band", line: ["One user story,", "running tests"], color: "#1f9d6b", ink: "#ffffff",
+        text: "From a user story to running tests with AI. Silence is trimmed everywhere except while a prompt is being typed, so every prompt can be read.",
+        stats: [["7.7 min", "run time"], ["2 prompts", "kept in full"]] },
+      { p: "best-codeless-testing-tools", clip: "codeless", name: "Codeless Testing", look: "band", line: ["No code.", "Eight chapters."], color: "#eadfce", ink: "#1d1712",
+        text: "One desk take, eight chapters. The speaker snaps into a grid while dark glass cards with live toggles and checklists build alongside.",
+        stats: [["13 min", "run time"], ["8", "chapters"]] },
+      { p: "kane-cli-vs-playwright-mcp", clip: "kane-vs-pwmcp", name: "Kane vs Playwright", look: "full", line: ["Two ways to", "drive a browser"], color: "#2a80ff", ink: "#ffffff",
+        text: "Two ways to let an AI agent drive a browser. Comparison panels build next to the speaker, so each point lands beside the tool it is about.",
+        stats: [["9 min", "run time"], ["2 tools", "side by side"]] },
+      { p: "top-5-e2e-testing-tools", clip: "top5", name: "Top 5 E2E Tools", look: "band", line: ["Five tools,", "one countdown"], color: "#86a9cc", ink: "#0a121b",
+        text: "Three recorded parts merged into one countdown. Tool names sit huge behind the speaker, and every join hides under a graphic.",
+        stats: [["11 min", "run time"], ["3 parts", "merged into one"]] },
+      { p: "kaneai-test-authoring", clip: "test-authoring", name: "Test Authoring", look: "band", line: ["Write tests in", "plain English"], color: "#ffb01f", ink: "#1e1403",
+        text: "Writing tests in plain English, from intro to live demo. A dotted bone canvas where the speaker shuffles between full, right and left frames.",
+        stats: [["7 min", "run time"], ["16", "motion scenes in the intro"]] },
+      { p: "iphone-simulator", clip: "iphonesim", name: "iPhone Simulator", look: "strip", line: ["No Xcode", "needed"], color: "#a9dcf5", ink: "#08141b",
+        text: "An on-camera explainer and a separate screen demo, cut to feel like one continuous take in a steel and ice palette.",
+        stats: [["6 min", "run time"], ["2 sources", "one take"]] },
+      { p: "parallel-playwright-flaky", clip: "pw-flaky", name: "Still Flaky", look: "full", line: ["Green alone,", "red together"], color: "#c25cff", ink: "#ffffff",
+        text: "Part one of a series on flaky tests. Code moments are built as clean cards beside the speaker, with a chapter card for every idea.",
+        stats: [["12.6 min", "run time"], ["Part 1", "of the flaky series"]] },
+      { p: "ivr-testing", clip: "ivr", name: "IVR Testing", look: "strip", line: ["Press 1", "for bugs"], color: "#ffd84a", ink: "#191303",
+        text: "Testing phone menus the way callers use them. Call flows and keypads animate as the speaker walks through them, on the TestMu AI site look.",
+        stats: [["4 min", "run time"], ["16:9", "built for YouTube"]] },
+      { p: "real-time-testing", clip: "realtime-testing", name: "Real Time Testing", look: "band", line: ["18 minutes,", "cut to nine"], color: "#17c2b0", ink: "#03211e",
+        text: "An 18-minute screen recording cut to nine, with eased zooms and orange spotlights on the part of the screen that matters.",
+        stats: [["9 min", "run time"], ["18 min", "of raw recording"]] },
+    ],
   },
 
   /* ---------- HOME: Shorts strip ----------
      Hover (or tap) a strip to open it up. Click opens the Short on YouTube.
      Order = left to right. */
   shorts: {
-    label: ["03", "Shorts", "9:16"],
+    label: ["04", "Shorts", "9:16"],
     title: ["Shorts,", "on repeat"],
     sub: "Sixty seconds, one idea, one look. Pick a strip to open it, then click to watch the full Short.",
     items: [
@@ -102,7 +159,7 @@ window.SITE = {
      video/poster = muted loop on the card, full = the file that plays with sound.
      more: true = left off the home page (still in the 3D ring on the Work page). */
   brandReels: {
-    label: ["04", "Brand reels", "Clients + Freelance"],
+    label: ["05", "Brand reels", "Clients + Freelance"],
     title: ["Brand", "reels"],
     sub: "Reels for brands and freelance clients outside the day job. Each one plays muted here; click to watch it with sound.",
     brands: [
@@ -159,7 +216,7 @@ window.SITE = {
   /* ---------- HOME: logo animation wall ----------
      shape: "wide" (16:9) or "tall" (9:16).  full = the file that opens when a tile is clicked. */
   logos: {
-    label: ["05", "Logo animation", "Idents"],
+    label: ["06", "Logo animation", "Idents"],
     title: ["Logo", "animation"],
     sub: "Idents, start screens and end slides for the LambdaTest to TestMu AI rebrand, plus client logo reveals. Click one to play it full size.",
     items: [
@@ -178,7 +235,7 @@ window.SITE = {
      cut = the cut-out version (person only). Leave cut out to show the photo as a duotone instead.
      color = poster colour, word = the big word behind the cut-out. */
   about: {
-    label: ["06", "Who am I", "Motion Designer"],
+    label: ["07", "Who am I", "Motion Designer"],
     title: ["More about", "Hamza"],
     /* the 35 s "about me" reel, shown under the heading (plays muted; tap for sound) */
     reel: { src: A + "about-reel.mp4", poster: A + "about-reel.jpg" },
@@ -207,7 +264,7 @@ window.SITE = {
 
   /* ---------- HOME: experience ---------- */
   experience: {
-    label: ["07", "Experience", "Since 2019"],
+    label: ["08", "Experience", "Since 2019"],
     title: "Experience",
     items: [
       {
@@ -254,7 +311,7 @@ window.SITE = {
      The section stays hidden while this list is empty.
      Example: { topic: "Project name", date: "08 Dec 2026", text: "{me} great work on this one.", name: "Teammate name", channel: "youtube-work" }, */
   slack: {
-    label: ["08", "Kind words", "Slack"],
+    label: ["09", "Kind words", "Slack"],
     title: "Straight from Slack",
     me: "Hamza",
     /* Slack profile photos (people not listed here show initials) */

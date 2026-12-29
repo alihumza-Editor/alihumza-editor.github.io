@@ -111,6 +111,20 @@
     </article>`;
   };
 
+  /* cards for the long-form spiral (js/orbit.js): words from content.js longform, facts from the project itself */
+  const orbitItems = () => S.longform.items.map((m) => {
+    const p = S.projects.find((x) => x.slug === m.p), f = "assets/orbit/" + m.clip, kind = p.category.split("|").pop().trim();
+    return {
+      ...m, title: p.title, year: p.year, date: p.date, client: p.client, time: p.format.split("·").pop().trim(),
+      kind: kind[0] + kind.slice(1).toLowerCase(), src: f + ".mp4", small: f + "-s.mp4", poster: f + ".webp",
+      rows: [["Role", "Edit, motion graphics"], ["Client", p.client]],
+      more: p.link ? U.proj(p.slug) : "",
+      cta: p.link
+        ? { label: isFile(p.link) ? "Watch with sound" : "Watch full video", verb: "Watch", attrs: opens(p.link, p.title) }
+        : { label: "Open project", verb: "Open", attrs: ` href="${U.proj(p.slug)}"` },
+    };
+  });
+
   const lightbox = () => `
     <div class="lb" id="lb" aria-hidden="true">
       <button class="close lb-x" data-lb-close aria-label="Close video">&times;</button>
@@ -184,7 +198,7 @@
   const home = () => {
     const bySlug = (s) => S.projects.find((p) => p.slug === s);
     const P = ((S.portfolio.home || []).map(bySlug).filter(Boolean).length ? S.portfolio.home.map(bySlug).filter(Boolean) : S.projects).slice(0, 5);
-    const layout = ["full-tablet", "full-tablet", "", "", "full"];
+    const layout = P.length === 3 ? ["", "", "full"] : ["full-tablet", "full-tablet", "", "", "full"];
     const year = new Date().getFullYear();
     /* reference layout: thread and milestone cards fill a whole column, short messages stack two per column */
     const wallCols = [];
@@ -262,6 +276,16 @@
         <div class="cards">${P.map((p, i) => card(p, i, P.length, layout[i])).join("")}</div>
         <div class="sec-more fx"><a class="link-up" href="${U.work}">All work ${icon.up}</a></div>
       </section>
+
+      ${S.longform && S.longform.items.length ? `<section class="section" id="longform">
+        ${labelRow(S.longform.label)}
+        <div class="folio-head">
+          <h2 class="h-xl fx">${S.longform.title.map(esc).join("<br>")}</h2>
+          <p class="fx">${esc(S.longform.sub)}</p>
+        </div>
+        <div class="orbit" data-orbit></div>
+        <div class="sec-more fx"><a class="link-up" href="${U.filter("long")}">All long-form ${icon.up}</a></div>
+      </section>` : ""}
 
       <section class="section" id="shorts">
         ${labelRow(S.shorts.label)}
@@ -479,7 +503,7 @@
       ${foot()}`;
 
   const pages = { home, work, project, contact };
-  let ac, gen = 0, timers = [], obs = [];
+  let ac, gen = 0, timers = [], obs = [], orbit = null;
   const watch = (o) => (obs.push(o), o);
 
   const boot = () => {
@@ -487,6 +511,7 @@
   ac = new AbortController();
   const sig = { signal: ac.signal }, my = ++gen;
   timers.forEach(clearInterval); timers = [];
+  if (orbit) { orbit.destroy(); orbit = null; }
   obs.forEach((o) => o.disconnect()); obs = [];
   document.documentElement.style.overflow = "";
   if (page !== "project") document.title = S.title;
@@ -593,6 +618,10 @@
     });
   }, { threshold: 0.15 }));
   $$("video").filter((v) => !v.closest("[data-strips], .lb, .rcard, .wprev")).forEach((v) => player.observe(v));
+
+  // long-form spiral: scroll, drag or tick to spin, click a card to open it big
+  const orbitEl = $("[data-orbit]");
+  if (orbitEl && window.Orbit) orbit = Orbit.mount(orbitEl, { items: orbitItems(), brand: S.longform.brand, contact: U.contact });
 
   // in-page player for local full videos; Ctrl/Cmd-click still opens the file in a new tab
   const lb = $("#lb"), lbv = $("video", lb);
@@ -1109,7 +1138,7 @@
     if (h === "work" || h.startsWith("work-")) return ["work", h.slice(5), ""];
     if (h.startsWith("p-")) return ["project", h.slice(2), ""];
     if (h === "contact") return ["contact", "", ""];
-    return ["home", "", ["about", "shorts", "brands", "logos", "portfolio"].includes(h) ? h : ""];
+    return ["home", "", ["about", "shorts", "brands", "logos", "portfolio", "longform"].includes(h) ? h : ""];
   };
   if (SPA) {
     [page, arg, anchor] = read();
